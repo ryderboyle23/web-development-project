@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outdoor Adventure Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef4ea;
+      color: #222;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav {
+      background: #1f3b2d;
+      padding: 15px;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      border: none;
+      background: #2f5d3d;
+      color: white;
+      border-radius: 6px;
+    }
+
+    button:hover {
+      background: #23462e;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .question {
+      margin: 20px 0;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+<div class="nav">
+  <a href="index.html">Home</a>
+  <a href="resume.html">Résumé</a>
+  <a href="scratch.html">Scratch Page</a>
+</div>
+
+<div class="container">
+  <h1>Outdoor Adventure Quiz</h1>
+  <p>Answer the questions below and see what kind of outdoor adventurer you are.</p>
+
+  <div class="question">
+    <p>1. Which sounds best to you?</p>
+    <label><input type="radio" name="q1" value="hunter"> Tracking wildlife in the mountains</label><br>
+    <label><input type="radio" name="q1" value="hiker"> Hiking a scenic trail</label><br>
+    <label><input type="radio" name="q1" value="both"> Doing both in the same weekend</label>
+  </div>
+
+  <div class="question">
+    <p>2. What is most important on an outdoor trip?</p>
+    <label><input type="radio" name="q2" value="hunter"> Patience and strategy</label><br>
+    <label><input type="radio" name="q2" value="hiker"> Endurance and exploration</label><br>
+    <label><input type="radio" name="q2" value="both"> A mix of challenge and adventure</label>
+  </div>
+
+  <div class="question">
+    <p>3. What is your ideal location?</p>
+    <label><input type="radio" name="q3" value="hunter"> Remote backcountry</label><br>
+    <label><input type="radio" name="q3" value="hiker"> High mountain trail</label><br>
+    <label><input type="radio" name="q3" value="both"> Anywhere outdoors</label>
+  </div>
+
+  <button onclick="showResult()">See My Result</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  function showResult() {
+    let hunter = 0;
+    let hiker = 0;
+    let both = 0;
+
+    const answers = ["q1", "q2", "q3"];
+
+    for (let i = 0; i < answers.length; i++) {
+      const selected = document.querySelector('input[name="' + answers[i] + '"]:checked');
+      if (!selected) {
+        document.getElementById("result").textContent = "Please answer all questions first.";
+        return;
+      }
+
+      if (selected.value === "hunter") {
+        hunter++;
+      } else if (selected.value === "hiker") {
+        hiker++;
+      } else {
+        both++;
+      }
+    }
+
+    let resultText = "";
+
+    if (hunter > hiker && hunter > both) {
+      resultText = "You are a Hunter at Heart. You enjoy patience, strategy, and the challenge of the outdoors.";
+    } else if (hiker > hunter && hiker > both) {
+      resultText = "You are a Trail Explorer. You enjoy movement, scenery, and pushing yourself on hikes.";
+    } else {
+      resultText = "You are an All-Around Outdoorsman. You enjoy both hunting and hiking and feel at home outside.";
+    }
+
+    document.getElementById("result").textContent = resultText;
+  }
+</script>
+
+</body>
+</html>
